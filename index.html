@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Buku Tamu - SMP Negeri 5 Banda Aceh</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <img src="logo_smpn5.png" alt="logo" class="logo" onerror="this.style.display='none'">
+      <div class="kop">
+        <h1>SMP NEGERI 5 BANDA ACEH</h1>
+        <p class="muted">Jl. Sultan Iskandar Muda, Banda Aceh</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="card form-card">
+        <h2>Form Buku Tamu Digital</h2>
+        <form id="guestForm">
+          <label>Nama Lengkap</label>
+          <input id="nama" required placeholder="Nama lengkap">
+
+          <label>Asal / Instansi</label>
+          <input id="asal" required placeholder="Asal atau instansi">
+
+          <label>Nomor HP</label>
+          <input id="hp" required placeholder="0812xxxxxxx">
+
+          <label>Keperluan</label>
+          <textarea id="keperluan" required placeholder="Keperluan kunjungan"></textarea>
+
+          <label>Tanda Tangan (sentuh/klik untuk menggambar)</label>
+          <div class="sig-wrap">
+            <canvas id="sigPad"></canvas>
+            <div class="sig-controls">
+              <button type="button" id="sigClear" class="btn ghost">Bersihkan</button>
+              <button type="button" id="sigSave" class="btn">Simpan Tanda Tangan</button>
+            </div>
+            <input type="hidden" id="signature" />
+          </div>
+
+          <div class="row">
+            <button type="submit" class="btn primary">Kirim</button>
+            <button type="button" id="resetBtn" class="btn ghost">Reset</button>
+          </div>
+        </form>
+
+        <div id="thanks" class="hidden">🎉 Terima kasih — kunjungan Anda telah tercatat.</div>
+
+        <div class="qr-area">
+          <p>Scan QR ini untuk buka form di HP:</p>
+          <div id="qrcode"></div>
+        </div>
+
+        <h3 class="list-title">Daftar Tamu Terakhir</h3>
+        <div id="guestList" class="guest-list"></div>
+      </section>
+
+      <aside class="card admin-card">
+        <div class="admin-top">
+          <div class="guestInfo">
+            <h3>Informasi</h3>
+            <p>Kepala Sekolah: Tri Suwarni, S.Si</p>
+            <p>Penanggung jawab: Tri Suwarni, S.Si</p>
+          </div>
+        </div>
+
+        <div id="notes" class="records">
+          <div class="note">Data tersimpan di Firebase Firestore. Untuk ekspor/backup, buka Firebase Console.</div>
+        </div>
+
+        <footer class="footer">
+          <small>Panduan oleh Ari Salwin • Dikelola oleh: Tri Suwarni, S.Si</small>
+        </footer>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="firebaseConfig.js"></script>
+  <script type="module" src="app-sign.js"></script>
+</body>
+</html>
